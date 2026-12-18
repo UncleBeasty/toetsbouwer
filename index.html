@@ -81,7 +81,20 @@
 <body>
 <header><h1>Toetsbouwer™ <span class="muted small">– Word-toets → digitale toets</span></h1><span id="hdr"></span></header>
 <main id="main"></main>
-<div class="cr">Toetsbouwer™ · © 2026 Nick Carnewal · Atheneum Karel Buls · Alle rechten voorbehouden</div><style>.cr{text-align:center;font:12px/1.4 system-ui,sans-serif;color:#8a90a0;margin:28px 0 18px}@media print{.cr{display:none}}</style>
+<div class="cr">Toetsbouwer™ · © 2026 Nick Carnewal · Atheneum Karel Buls · Alle rechten voorbehouden<span id="offl" hidden> · <a href="#" id="offlA" title="De Toetsbouwer als één bestand bewaren, om ook zonder internet te gebruiken">⬇ Offline versie downloaden</a></span></div>
+<script>
+if (/^https?:$/.test(location.protocol)) {
+  document.getElementById("offl").hidden = false;
+  document.getElementById("offlA").onclick = async e => {
+    e.preventDefault(); const a = e.target, t = a.textContent; a.textContent = "⏳ Bezig …";
+    try {
+      const r = await fetch(location.origin + location.pathname, { cache: "no-store" }); if (!r.ok) throw new Error(r.status);
+      const u = URL.createObjectURL(await r.blob()), d = document.createElement("a"); d.href = u; d.download = "Toetsbouwer.html"; document.body.appendChild(d); d.click(); d.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+    } catch (err) { alert("Downloaden lukte niet. Probeer: rechtsklik op de pagina → Opslaan als… → Webpagina, alleen HTML."); }
+    a.textContent = t;
+  };
+}
+</script><style>.cr{text-align:center;font:12px/1.4 system-ui,sans-serif;color:#8a90a0;margin:28px 0 18px}@media print{.cr{display:none}}</style>
 <input type="file" id="fToets" accept=".docx,.pdf" hidden>
 <input type="file" id="fKeys" accept=".docx,.pdf" multiple hidden>
 <input type="file" id="fProj" accept=".bulstoets,.json" hidden>
